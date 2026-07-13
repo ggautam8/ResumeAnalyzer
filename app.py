@@ -13,7 +13,7 @@ client = OpenAI(
 def get_free_model():
     models = client.models.list()
     for m in models.data:
-        # pick any free chat model
+        
         if ":free" in m.id:
             return m.id
     return None
@@ -85,7 +85,6 @@ def upload():
         filepath = os.path.join(app.config['UPLOAD_FOLDER'], file.filename)
         file.save(filepath)
 
-        # 🔥 Extract text from PDF
         reader = PdfReader(filepath)
         text = ""
 
@@ -158,7 +157,6 @@ def upload():
             missing=missing,
             improvements=improvements
         )
-        # temporarily show extracted text
 
     return "No file uploaded"
 
